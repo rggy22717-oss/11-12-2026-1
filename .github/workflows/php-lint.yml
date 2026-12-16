@@ -15,3 +15,5 @@ jobs:
           php-version: '8.2'
       - name: Lint plugin
         run: php -l form-guard-lab/form-guard-lab.php
+
+# lint after plugin commit

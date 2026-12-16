@@ -96,14 +96,8 @@ final class Form_Guard_Lab {
         $body = "Имя: {$name}\nEmail: {$email}\n\nСообщение:\n{$message}";
         $headers = array('Content-Type: text/plain; charset=UTF-8');
         if ($file_type !== '') {
-            require_once ABSPATH . 'wp-admin/includes/file.php';
-            $upload = wp_handle_upload($_FILES['fgl_file'], array(
-                'test_form' => false,
-                'mimes' => array('jpg|jpeg' => 'image/jpeg', 'png' => 'image/png', 'pdf' => 'application/pdf')
-            ));
-            if (isset($upload['error']) || empty($upload['file'])) self::fail('invalid');
-            $sent = wp_mail($to, 'Новое сообщение с учебной формы', $body, $headers, array($upload['file']));
-            if (file_exists($upload['file'])) wp_delete_file($upload['file']);
+            // Attach directly from PHP's temporary upload area; never copy the file into public uploads.
+            $sent = wp_mail($to, 'Новое сообщение с учебной формы', $body, $headers, array($_FILES['fgl_file']['tmp_name']));
         } else {
             $sent = wp_mail($to, 'Новое сообщение с учебной формы', $body, $headers);
         }
